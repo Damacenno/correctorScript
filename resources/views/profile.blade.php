@@ -16,7 +16,8 @@
         <button onclick="window.location.href='{{ route('buy_redaction') }}'">Comprar mais</button>
     @else
         <p>Você ainda possui <a>{{ auth()->user()->corrections }}</a> correções para hoje </p>
-        <button onclick="window.location.href='{{ route('write') }}'">Redigir Redação</button>
+        <p>Seu id - {{ auth()->user()->id }}</p>
+        <button onclick="window.location.href='{{ route('themes') }}'">Redigir Redação</button>
     @endif
 </body>
 

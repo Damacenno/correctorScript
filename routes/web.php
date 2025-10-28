@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RedactionController;
+use App\Http\Controllers\ThemeController;
 
 
 Route::get('/', function () {
@@ -13,7 +14,10 @@ Route::view('/login', 'login.form')->name('login.form');
 Route::view('/profile', 'profile')->name('profile');
 
 
-Route::get('/write', [RedactionController::class, 'index'])->name('write');
+Route::get('/themes', [ThemeController::class, 'index'])->name('themes');
+
+
+Route::get('/write/{id_theme}', [RedactionController::class, 'index'])->name('write');
 Route::post('/write', [RedactionController::class, 'send'])->name('write.send');
 
 

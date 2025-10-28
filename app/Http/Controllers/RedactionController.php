@@ -4,17 +4,23 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Auth;
+
+use App\Models\User;
+use App\Models\Theme;
 
 class RedactionController extends Controller
 {
-    public function index()
+    public function index($theme)
     {
-        return view('write');
+        $theme = Theme::where('id', $theme)->increment('theme_redactions_made');
+        // Passa o tema para a view write
+        return view('write', compact('theme'));
     }
 
     public function send(Request $request)
     {
-
+        $inicio = microtime(true);
         // Valida os campos do formulário
         $validated = $request->validate([
             'campo1' => 'required|string',
@@ -37,13 +43,18 @@ class RedactionController extends Controller
 
         // Trata o retorno
         if ($response->successful()) {
+            User::where('id', Auth::id())->decrement('corrections', 1);
             $data = $response->json();
             $reply = $data['choices'][0]['message']['content'] ?? 'Sem resposta da IA.';
-
+            $fim = microtime(true);
+            $tempo = $fim - $inicio;
             return view('write', [
                 'response' => $reply,
-                'inputs' => $validated
+                'inputs' => $validated,
+                'tempo' => $tempo
             ]);
+
+
         }
 
         return back()->with('error', 'Falha ao conectar com a OpenAI.');

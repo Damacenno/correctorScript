@@ -9,6 +9,8 @@
 
 <body>
     <h1>Enviar Dados para OpenAI</h1>
+    <p>Tema: <b>{{ $theme->theme_name}}</b></p>
+    <button onclick="window.location.href='{{ route('profile') }}'">Voltar ao perfil</button>
 
     @if (session('error'))
         <div style="color:red;">{{ session('error') }}</div>
@@ -30,6 +32,7 @@
 
     @isset($response)
         <h2>Resultado da Avaliação</h2>
+        <p>Tempo de processamento: {{ $tempo }}</p>
         <pre>{{ $response }}</pre> <!-- exibe a string bruta -->
     @endisset
 
